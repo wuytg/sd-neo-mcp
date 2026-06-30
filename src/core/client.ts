@@ -297,16 +297,18 @@ export class NeoClient {
     return this.request<Array<{ name?: string; enabled: boolean }>>('/sdapi/v1/extensions');
   }
 
-  async txt2img(p: Txt2ImgPayload): Promise<Txt2ImgResult> {
+  async txt2img(p: Txt2ImgPayload, init?: RequestInit): Promise<Txt2ImgResult> {
     return this.request<Txt2ImgResult>('/sdapi/v1/txt2img', {
+      ...init,
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(p),
     });
   }
 
-  async img2img(p: Img2ImgPayload): Promise<Img2ImgResult> {
+  async img2img(p: Img2ImgPayload, init?: RequestInit): Promise<Img2ImgResult> {
     return this.request<Img2ImgResult>('/sdapi/v1/img2img', {
+      ...init,
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(p),

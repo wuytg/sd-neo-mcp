@@ -125,4 +125,21 @@ describe('NeoClient', () => {
     expect(url).toContain('limit=10');
     expect(url).toContain('offset=5');
   });
+
+  it('txt2img(p, { signal }) 时 fetch 收到的 init.signal 包含传入的 signal', async () => {
+    const cfg = makeConfig();
+    client = new NeoClient(cfg);
+    const fakeResult = { images: [], parameters: {}, info: '' };
+    fetchSpy.mockResolvedValueOnce(createJsonResponse(fakeResult));
+
+    const ctrl = new AbortController();
+    await client.txt2img({ prompt: 'test' }, { signal: ctrl.signal });
+    const call = fetchSpy.mock.calls[0]!;
+    const init = call[1] as RequestInit;
+    const receivedSignal = init?.signal as AbortSignal;
+    expect(receivedSignal).toBeDefined();
+    expect(receivedSignal.aborted).toBe(false);
+    ctrl.abort();
+    expect(receivedSignal.aborted).toBe(true);
+  });
 });

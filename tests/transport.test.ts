@@ -189,4 +189,24 @@ describe('runGeneration', () => {
     expect(result.paths).toHaveLength(1);
     expect(result.info).toBe('sync-info');
   });
+
+  it('sync 超时: txt2img 抛 AbortError → 返回 timeout 不抛', async () => {
+    const client = createStubClient({
+      asQueueStatus: vi.fn().mockRejectedValue(new SdApiError(404, '/agent-scheduler/v1/queue', null)),
+      txt2img: vi.fn().mockImplementation(() => {
+        throw new DOMException('The operation was aborted', 'AbortError');
+      }),
+    });
+
+    const result = await runGeneration(client as unknown as NeoClient, { prompt: 'test' } as Txt2ImgPayload, {
+      isImg2img: false,
+      wait: true,
+      outputDir: tmpDir,
+      genTimeoutMs: 5000,
+    });
+
+    expect(result.mode).toBe('sync');
+    expect(result.status).toBe('timeout');
+    expect(result.paths).toHaveLength(0);
+  });
 });

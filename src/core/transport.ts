@@ -131,8 +131,8 @@ async function runSyncGeneration(
   try {
     const signal = AbortSignal.timeout(opts.genTimeoutMs);
     const result = opts.isImg2img
-      ? await client.img2img({ ...(p as Img2ImgPayload), ...{ signal } } as unknown as Img2ImgPayload)
-      : await client.txt2img({ ...(p as Txt2ImgPayload), ...{ signal } } as unknown as Txt2ImgPayload);
+      ? await client.img2img(p as Img2ImgPayload, { signal })
+      : await client.txt2img(p as Txt2ImgPayload, { signal });
 
     const images = result.images ?? [];
     const paths = await writeImagesToDir(images, opts.outputDir);
@@ -143,10 +143,10 @@ async function runSyncGeneration(
       params: result.parameters,
     };
   } catch (e: unknown) {
-    if (e instanceof DOMException && e.name === 'AbortError') {
-      return { mode: 'sync', status: 'timeout', paths: [] };
-    }
-    if (e instanceof Error && e.name === 'AbortError') {
+    if (
+      (e instanceof DOMException && (e.name === 'AbortError' || e.name === 'TimeoutError')) ||
+      (e instanceof Error && (e.name === 'AbortError' || e.name === 'TimeoutError'))
+    ) {
       return { mode: 'sync', status: 'timeout', paths: [] };
     }
     throw e;
