@@ -131,6 +131,13 @@ describe('generate_image', () => {
 
     expect(result.error).toBe('invalid_subfolder');
   });
+
+  it('subfolder sanitize: 图片扩展名结尾返回 ToolError', async () => {
+    mockRunGeneration.mockResolvedValue({ mode: 'sync', paths: [], info: '' });
+    const ctx = makeCtx();
+    const result = await dispatch('generate_image', { prompt: 'test', subfolder: 'a.png' }, ctx) as ToolError;
+    expect(result.error).toBe('invalid_subfolder');
+  });
 });
 
 describe('image_to_image', () => {

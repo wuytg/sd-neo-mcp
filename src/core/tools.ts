@@ -275,7 +275,7 @@ async function handleSwitchModel(
   const modelName = args.model_name as string;
   try {
     await ctx.client.setOptions({ sd_model_checkpoint: modelName });
-    void ctx.client.unloadCheckpoint();
+    void ctx.client.unloadCheckpoint().catch(() => {});
     return { model_name: modelName, success: true };
   } catch {
     return { model_name: modelName, success: false };

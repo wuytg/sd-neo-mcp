@@ -18,7 +18,7 @@ vi.mock('../src/core/tools.js', () => ({
   ],
 }));
 
-import { runCli, buildConfig } from '../src/mcp/../cli/index.js';
+import { runCli, buildConfig } from '../src/cli/index.js';
 
 function makeConfig(overrides?: Partial<NeoConfig>): NeoConfig {
   return {
