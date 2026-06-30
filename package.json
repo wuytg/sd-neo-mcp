@@ -1,0 +1,37 @@
+{
+  "name": "sd-neo-mcp",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18.17"
+  },
+  "exports": {
+    "./mcp": "./dist/mcp/server.js"
+  },
+  "bin": {
+    "sdneo": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "mcp": "node dist/mcp/server.js",
+    "cli": "node dist/cli/index.js",
+    "dev": "tsx watch src/mcp/server.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext .ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "commander": "^12",
+    "zod": "^3"
+  },
+  "devDependencies": {
+    "typescript": "^5.4",
+    "tsx": "^4",
+    "@types/node": "^20",
+    "eslint": "^9",
+    "@typescript-eslint/parser": "^8",
+    "@typescript-eslint/eslint-plugin": "^8",
+    "vitest": "^1"
+  }
+}

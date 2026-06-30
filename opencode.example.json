@@ -1,0 +1,14 @@
+{
+  "mcp": {
+    "sd-neo": {
+      "type": "local",
+      "command": ["node", "E:/download/sd-neo-mcp/dist/mcp/server.js"],
+      "environment": {
+        "SD_WEBUI_URL": "http://127.0.0.1:7860",
+        "SD_AUTH_USER": "",
+        "SD_AUTH_PASS": "",
+        "SD_OUTPUT_DIR": "E:/download/sd-neo-mcp/output"
+      }
+    }
+  }
+}
